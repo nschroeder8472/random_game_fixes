@@ -1,0 +1,9 @@
+# Release zips made by scripts/package.ps1
+/dist/
+
+# Per-mod build output
+out/
+obj/
+
+# Logs written by mods while a game runs
+*.log
