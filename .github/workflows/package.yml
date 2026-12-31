@@ -44,4 +44,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" dist/*.zip --verify-tag --title "$TAG" --notes-file dist/release-notes.md
+        # The release already exists if the tag was made on GitHub's releases page.
+        # In that case, add the zips, and the notes unless someone wrote their own.
+        run: |
+          if body=$(gh release view "$TAG" --json body --jq .body); then
+            gh release upload "$TAG" dist/*.zip --clobber
+            if [ -z "$body" ]; then
+              gh release edit "$TAG" --notes-file dist/release-notes.md
+            fi
+          else
+            gh release create "$TAG" dist/*.zip --verify-tag --title "$TAG" --notes-file dist/release-notes.md
+          fi
