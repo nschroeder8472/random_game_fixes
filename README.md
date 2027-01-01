@@ -11,6 +11,7 @@ affiliated with the makers of the games, and you use them at your own risk.
 | Game | Fix | What it does |
 |---|---|---|
 | BioShock Remastered | [Ultrawide Fix](bioshock-remastered/ultrawide-fix/README.md) | Fixes flared sleeves and moves the HUD to the corners on ultrawide screens |
+| BioShock Remastered | [Player Audio Fix](bioshock-remastered/player-audio-fix/README.md) | Centres your own weapon sounds and footsteps, which otherwise come from a random speaker |
 
 ## How to download a fix
 
